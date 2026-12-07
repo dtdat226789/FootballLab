@@ -272,8 +272,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  manifest: {manifest_path.relative_to(ROOT_DIR)}")
     if manifest["failed"]:
         print(f"  WARN failed fixtures: {len(manifest['failed'])} (see manifest)")
+        if not manifest["written"] and not manifest["skipped"]:
+            return 1
+        print("  WARN continuing despite fixture-detail fetch failures (partial data available).")
+        return 0
 
-    return 0 if not manifest["failed"] else 1
+    return 0
 
 
 if __name__ == "__main__":
