@@ -99,7 +99,9 @@ jobs:
         env:
           FOOTBALL_CHARTS_API_KEY: ${{ secrets.FOOTBALL_CHARTS_API_KEY }}
         run: |
-          # Fail fast on bad auth, but retry transient/rate-limit responses.
+          # Only a bad key is fatal here. Rate limits/outages are surfaced so
+          # the refresh can still attempt its own retries instead of the job
+          # aborting in the first minute.
           key="${FOOTBALL_CHARTS_API_KEY//[$'\r\n']/}"
           code=""
           for attempt in 1 2 3; do
@@ -113,17 +115,13 @@ jobs:
                 echo "::error::Upstream API key rejected (HTTP $code). Re-set the FOOTBALL_CHARTS_API_KEY secret to the raw key (no quotes, no whitespace)."
                 exit 1
                 ;;
-              429|500|502|503|504)
-                sleep $((attempt * 15))
-                ;;
               *)
-                echo "::error::Upstream preflight failed (HTTP $code)."
-                exit 1
+                sleep $((attempt * 15))
                 ;;
             esac
           done
-          echo "::error::Upstream preflight failed after retries (last HTTP $code). Check upstream availability/rate limits, then rerun."
-          exit 1
+          echo "::warning::Upstream preflight did not succeed (last HTTP $code); continuing so the refresh can retry."
+          exit 0
 
       - name: Build database from committed sample data
         env:
