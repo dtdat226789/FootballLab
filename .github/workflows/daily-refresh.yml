@@ -99,15 +99,31 @@ jobs:
         env:
           FOOTBALL_CHARTS_API_KEY: ${{ secrets.FOOTBALL_CHARTS_API_KEY }}
         run: |
-          # Fail in seconds instead of after a ~50 min sweep if the key is wrong.
-          code="$(curl -sS -o "$RUNNER_TEMP/leagues.json" -w '%{http_code}' \
-            -H "Authorization: Bearer ${FOOTBALL_CHARTS_API_KEY//[$'\r\n']/}" \
-            https://footballcharts-backend.onrender.com/api/v1/leagues/ || true)"
-          echo "Upstream /leagues/ responded HTTP $code"
-          if [ "$code" != "200" ]; then
-            echo "::error::Upstream API key rejected (HTTP $code). Re-set the FOOTBALL_CHARTS_API_KEY secret to the raw key (no quotes, no whitespace)."
-            exit 1
-          fi
+          # Fail fast on bad auth, but retry transient/rate-limit responses.
+          key="${FOOTBALL_CHARTS_API_KEY//[$'\r\n']/}"
+          code=""
+          for attempt in 1 2 3; do
+            code="$(curl -sS -o "$RUNNER_TEMP/leagues.json" -w '%{http_code}' \
+              -H "Authorization: Bearer $key" \
+              https://footballcharts-backend.onrender.com/api/v1/leagues/ || true)"
+            echo "Upstream /leagues/ responded HTTP $code (attempt $attempt/3)"
+            case "$code" in
+              200) exit 0 ;;
+              401|403)
+                echo "::error::Upstream API key rejected (HTTP $code). Re-set the FOOTBALL_CHARTS_API_KEY secret to the raw key (no quotes, no whitespace)."
+                exit 1
+                ;;
+              429|500|502|503|504)
+                sleep $((attempt * 15))
+                ;;
+              *)
+                echo "::error::Upstream preflight failed (HTTP $code)."
+                exit 1
+                ;;
+            esac
+          done
+          echo "::error::Upstream preflight failed after retries (last HTTP $code). Check upstream availability/rate limits, then rerun."
+          exit 1
 
       - name: Build database from committed sample data
         env:
