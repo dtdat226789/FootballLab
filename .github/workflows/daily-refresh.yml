@@ -46,7 +46,7 @@ jobs:
     name: Refresh data, rebuild image, redeploy
     runs-on: ubuntu-latest
     # The local rebuild took ~39 min in a full sweep; leave room for slow API days.
-    timeout-minutes: 150
+    timeout-minutes: 330
     services:
       postgres:
         image: postgres:16
@@ -169,7 +169,7 @@ jobs:
         continue-on-error: true
         # Shorter than the job timeout so a hung run fails this step and still
         # lets the inspect/publish/restore steps below execute.
-        timeout-minutes: 120
+        timeout-minutes: 300
         env:
           DATABASE_URL: ${{ env.LOCAL_DATABASE_URL }}
           PYTHON: python3
