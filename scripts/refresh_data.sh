@@ -41,6 +41,7 @@ BASELINE_FILE="$LOG_DIR/.validation_baseline.json"
 VALIDATION_STATUS="$LOG_DIR/.validation_status.json"
 SUMMARY_FILE="$LOG_DIR/refresh_summary.json"
 STAGE_TSV="$LOG_DIR/.stage_results.tsv"
+CURRENT_STAGE_FILE="$LOG_DIR/.current_stage"
 VALIDATION_DIR="data/validation"
 BY_LEAGUE="$VALIDATION_DIR/by-league"
 CANONICAL_REPORT="$VALIDATION_DIR/poc_validation_report.json"
@@ -60,6 +61,9 @@ done
 
 mkdir -p "$LOG_DIR"
 ln -sfn "$(basename "$LOG_FILE")" "$LATEST_LINK"
+today="$(date +%F)"
+: > "$STAGE_TSV"
+WRITE_SUMMARY=1
 
 # Mirror everything to the terminal and the log. tee is a background child, so
 # it must be drained before the script exits: WSL tears down the session when
@@ -69,7 +73,67 @@ ln -sfn "$(basename "$LOG_FILE")" "$LATEST_LINK"
 exec > >(tee -a "$LOG_FILE") 2>&1
 TEE_PID=$!
 drain_log() { exec 1>&- 2>&-; wait "$TEE_PID" 2>/dev/null || true; }
-trap drain_log EXIT
+
+# The workflow verifies refresh_summary.json, so it must exist even when a
+# stage is killed by the CI timeout. Rebuild it from the incrementally appended
+# stage TSV (plus any stage that was still running) on every stage and on exit.
+write_refresh_summary() {
+    [ "$WRITE_SUMMARY" -eq 1 ] || return 0
+    "$PYTHON" - "$STAGE_TSV" "$CURRENT_STAGE_FILE" "$SUMMARY_FILE" "$today" <<'PY' || true
+import json
+import os
+import sys
+import time
+
+tsv_path, current_path, out_path, today = sys.argv[1:]
+stages = []
+try:
+    with open(tsv_path, encoding="utf-8") as fh:
+        for line in fh:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) == 3:
+                try:
+                    stages.append({"name": parts[0], "result": parts[1], "seconds": int(parts[2])})
+                except ValueError:
+                    continue
+except OSError:
+    pass
+
+# A stage still in progress when the run is interrupted is useful diagnostics:
+# it identifies the timeout point even though no exit code was recorded.
+try:
+    with open(current_path, encoding="utf-8") as fh:
+        name, started = fh.read().rstrip("\n").split("\t", 1)
+        stages.append({
+            "name": name,
+            "result": "interrupted",
+            "seconds": max(0, int(time.time()) - int(started)),
+        })
+except (OSError, ValueError):
+    pass
+
+overall = "ok" if stages and all(s["result"] == "ok" for s in stages) else "failed"
+payload = {
+    "date": today,
+    "overall": overall,
+    "stage_count": len(stages),
+    "stages": stages,
+}
+tmp_path = out_path + ".tmp"
+with open(tmp_path, "w", encoding="utf-8") as fh:
+    json.dump(payload, fh, indent=2)
+os.replace(tmp_path, out_path)
+print(f"stage summary: {out_path} ({overall}, {len(stages)} stages)")
+PY
+}
+
+finish() {
+    write_refresh_summary
+    drain_log
+}
+trap finish EXIT
+trap 'exit 143' TERM
+trap 'exit 130' INT
 
 say()  { printf '%s\n' "$*"; }
 rule() { say "------------------------------------------------------------"; }
@@ -78,6 +142,7 @@ rule() { say "------------------------------------------------------------"; }
 # but that only suppresses runs that overlap; this covers everything else.
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
+    WRITE_SUMMARY=0
     say "$(date -Is) another refresh run holds $LOCK_FILE; exiting."
     exit 0
 fi
@@ -99,6 +164,7 @@ if [ -f "$STAMP_FILE" ]; then
         elif [ "$FORCE" -eq 0 ]; then
             say "$(date -Is) a successful refresh already ran today ($today); skipping."
             say "Re-run with --force to refresh again."
+            WRITE_SUMMARY=0
             exit 0
         fi
     else
@@ -179,6 +245,7 @@ if [ "$DRY_RUN" -eq 0 ]; then
 fi
 
 if [ "$fail" -ne 0 ]; then
+    printf 'preflight\tfailed\t0\n' >> "$STAGE_TSV"
     say "Preflight failed; no stages were run."
     exit 1
 fi
@@ -196,12 +263,16 @@ run_stage() {
     say "  \$ $*"
     local t0 t1 code
     t0="$(date +%s)"
+    # Mark the stage as running so an interrupted summary can name the timeout
+    # point; the marker is removed as soon as the stage records its result.
+    printf '%s\t%s\n' "$name" "$t0" > "$CURRENT_STAGE_FILE"
     if [ "$DRY_RUN" -eq 1 ]; then
         code=0
     else
         set +e; "$@"; code=$?; set -e
     fi
     t1="$(date +%s)"
+    rm -f "$CURRENT_STAGE_FILE"
     STAGE_NAMES+=("$name"); STAGE_SECONDS+=("$((t1 - t0))")
     if [ "$code" -eq 0 ]; then
         STAGE_RESULTS+=("ok"); say "  [ok] $name ($((t1 - t0))s)"
@@ -209,11 +280,12 @@ run_stage() {
         STAGE_RESULTS+=("failed(exit $code)"); say "  [FAILED exit $code] $name ($((t1 - t0))s)"
     fi
     printf '%s\t%s\t%s\n' "$name" "${STAGE_RESULTS[-1]}" "$((t1 - t0))" >> "$STAGE_TSV"
+    write_refresh_summary
 }
 
 # ------------------------------------------------------------------- stage 1
 run_stage "collect raw (active seasons)" \
-    "$PYTHON" backend/scripts/collect_all_leagues.py --active-only --overwrite
+    "$PYTHON" backend/scripts/collect_all_leagues.py --active-only --overwrite --delay 3
 
 # ------------------------------------------------------------------- stage 2
 run_stage "fetch fixtures" \
@@ -324,27 +396,7 @@ for i in "${!STAGE_NAMES[@]}"; do
 done
 rule
 
-"$PYTHON" - "$STAGE_TSV" "$SUMMARY_FILE" "$today" "$overall" << 'PY'
-import json
-import sys
-
-tsv_path, out_path, today, overall = sys.argv[1:]
-stages = []
-with open(tsv_path, encoding="utf-8") as fh:
-    for line in fh:
-        parts = line.rstrip("\n").split("\t")
-        if len(parts) == 3:
-            stages.append({"name": parts[0], "result": parts[1], "seconds": int(parts[2])})
-payload = {
-    "date": today,
-    "overall": "ok" if overall == "0" else "failed",
-    "stage_count": len(stages),
-    "stages": stages,
-}
-with open(out_path, "w", encoding="utf-8") as fh:
-    json.dump(payload, fh, indent=2)
-print(f"stage summary: {out_path} ({payload['overall']}, {len(stages)} stages)")
-PY
+write_refresh_summary
 
 if [ "$DRY_RUN" -eq 1 ]; then
     say "DRY RUN complete; nothing was executed and no stamp was written."

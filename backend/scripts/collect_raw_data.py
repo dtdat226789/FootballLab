@@ -14,7 +14,8 @@ Layout (league and season are unambiguous):
 The collector is idempotent: files that already exist are skipped unless
 --overwrite is given. Non-200 responses (e.g. an unavailable season) are logged
 and skipped rather than raising. Requests are spaced out (--delay) and transient
-5xx/429 responses are retried with backoff, honouring Retry-After when present.
+5xx/429 responses are retried with backoff, honouring Retry-After when present
+but capping the wait so a huge header cannot exhaust the job timeout.
 
 Examples:
     # full POC: Premier League, 2020-21 .. 2025-26, classic/luck/goals tables
@@ -36,7 +37,7 @@ from pathlib import Path
 
 import httpx
 
-from db_common import BASE_URL, api_headers
+from db_common import BASE_URL, api_headers, retry_wait_seconds
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -54,8 +55,8 @@ DEFAULT_SEASONS = [
 ]
 DEFAULT_VIEWS = ["classic", "luck", "goals"]
 
-REQUEST_DELAY_SECONDS = 1.0
-MAX_RETRIES = 3
+REQUEST_DELAY_SECONDS = 2.0
+MAX_RETRIES = 6
 RETRYABLE_STATUS_CODES = (429, 500, 502, 503, 504)
 
 OUTPUT_DIR = ROOT_DIR / "data" / "raw"
@@ -98,7 +99,7 @@ def get_raw(
                 return response.content
             if response.status_code in RETRYABLE_STATUS_CODES:
                 retry_after = response.headers.get("retry-after")
-                wait = float(retry_after) if retry_after else float(2**attempt)
+                wait = retry_wait_seconds(retry_after, attempt)
                 log.warning(
                     "HTTP %s %s %s; retrying in %.1fs (attempt %d/%d)",
                     response.status_code,
@@ -117,7 +118,7 @@ def get_raw(
                 params or "",
             )
             return None
-        time.sleep(float(2**attempt))
+        time.sleep(retry_wait_seconds(None, attempt))
 
     log.error("GAVE UP %s %s after %d attempts", url, params or "", max_retries)
     return None

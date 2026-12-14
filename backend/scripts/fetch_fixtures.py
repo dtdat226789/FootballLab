@@ -36,7 +36,7 @@ from pathlib import Path
 
 import httpx
 
-from db_common import BASE_URL, api_headers
+from db_common import BASE_URL, api_headers, retry_wait_seconds
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -94,7 +94,7 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
                 return response.json()
             if response.status_code in RETRYABLE_STATUS_CODES:
                 retry_after = response.headers.get("retry-after")
-                wait = float(retry_after) if retry_after else float(2**attempt)
+                wait = retry_wait_seconds(retry_after, attempt)
                 log.warning(
                     "HTTP %s %s; retrying in %.1fs (attempt %d/%d)",
                     response.status_code,
@@ -107,7 +107,7 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
                 continue
             log.error("HTTP %s %s (endpoint unavailable; skipping)", response.status_code, url)
             return None
-        time.sleep(float(2**attempt))
+        time.sleep(retry_wait_seconds(None, attempt))
 
     log.error("GAVE UP %s after %d attempts", url, MAX_RETRIES)
     return None

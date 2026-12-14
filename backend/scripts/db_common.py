@@ -8,7 +8,8 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import psycopg2
@@ -44,6 +45,39 @@ def api_headers() -> dict:
     before the first request beats 401-ing partway through a long run.
     """
     return {"Authorization": f"Bearer {require_api_key()}"}
+
+
+# A Retry-After value is attacker/upstream controlled. The Football Charts API
+# has returned values like 26431 seconds, which would sleep past the CI job
+# timeout; cap every wait so a run always gets a chance to fail cleanly instead.
+MAX_RETRY_WAIT_SECONDS = 900.0
+
+
+def retry_wait_seconds(
+    retry_after: str | None,
+    attempt: int,
+    *,
+    max_wait: float = MAX_RETRY_WAIT_SECONDS,
+) -> float:
+    """Seconds to sleep before retrying a 429/5xx response.
+
+    ``Retry-After`` may be a number of seconds or an HTTP-date; anything
+    unparseable falls back to exponential backoff. The result is clamped to
+    ``[0, max_wait]`` so a pathological header cannot stall the pipeline.
+    """
+    if retry_after:
+        try:
+            wait = float(retry_after)
+        except ValueError:
+            try:
+                when = parsedate_to_datetime(retry_after)
+                now = datetime.now(when.tzinfo) if when.tzinfo else datetime.now()
+                wait = (when - now).total_seconds()
+            except (TypeError, ValueError):
+                wait = float(2**attempt)
+    else:
+        wait = float(2**attempt)
+    return max(0.0, min(wait, max_wait))
 
 
 LEAGUE = "premier"
