@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -71,7 +71,9 @@ def retry_wait_seconds(
         except ValueError:
             try:
                 when = parsedate_to_datetime(retry_after)
-                now = datetime.now(when.tzinfo) if when.tzinfo else datetime.now()
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=timezone.utc)
+                now = datetime.now(when.tzinfo)
                 wait = (when - now).total_seconds()
             except (TypeError, ValueError):
                 wait = float(2**attempt)
