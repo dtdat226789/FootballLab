@@ -3,12 +3,13 @@
 # Daily refresh of the Football Charts dataset (raw -> Postgres -> analysis -> dashboard -> ML).
 #
 #   1. collect_all_leagues.py --active-only --overwrite   results + tables for live seasons
-#   2. fetch_fixtures.py --overwrite                     upcoming fixtures + model_predictions
-#   3. fetch_fixture_details.py                          per-match detail cache
-#   4. validate_raw_data.py  (one league per run)        raw-data findings
-#   5. build_all_leagues.py                              Postgres rebuild + analysis, all leagues
-#   6. build_dashboard.py                                all-league HTML dashboard
-#   7. generate_ml_artifacts.sh                          dataset, gated model, predictions
+#   2. collect_all_leagues.py --backfill-history          up to 8 older seasons per league
+#   3. fetch_fixtures.py --overwrite                     upcoming fixtures + model_predictions
+#   4. fetch_fixture_details.py                          per-match detail cache
+#   5. validate_raw_data.py  (one league per run)        raw-data findings
+#   6. build_all_leagues.py                              Postgres rebuild + analysis, all leagues
+#   7. build_dashboard.py                                all-league HTML dashboard
+#   8. generate_ml_artifacts.sh                          dataset, gated model, predictions
 #
 # Driven by the "FootballDataRefresh" Windows scheduled task (install_task.ps1),
 # which wakes this distro through wsl.exe. Also runnable by hand:
@@ -288,14 +289,19 @@ run_stage "collect raw (active seasons)" \
     "$PYTHON" backend/scripts/collect_all_leagues.py --active-only --overwrite --delay 3
 
 # ------------------------------------------------------------------- stage 2
+run_stage "backfill missing history (up to 8 seasons)" \
+    "$PYTHON" backend/scripts/collect_all_leagues.py \
+        --backfill-history --backfill-depth 8 --overwrite --delay 3
+
+# ------------------------------------------------------------------- stage 3
 run_stage "fetch fixtures" \
     "$PYTHON" backend/scripts/fetch_fixtures.py --overwrite
 
-# ------------------------------------------------------------------- stage 3
+# ------------------------------------------------------------------- stage 4
 run_stage "fetch fixture details" \
     "$PYTHON" backend/scripts/fetch_fixture_details.py --overwrite
 
-# ------------------------------------------------------------------- stage 4
+# ------------------------------------------------------------------- stage 5
 # validate_raw_data.py takes a single --league and writes to the same
 # hardcoded report path (validate_raw_data.py:50-51), so a loop over leagues
 # would leave only the last report behind. Run one league at a time and archive
@@ -370,17 +376,17 @@ print('1' if json.load(open(sys.argv[1])).get('blocking') else '0')" "$VALIDATIO
 
 run_stage "validate raw (per league)" validate_all_leagues
 
-# ------------------------------------------------------------------- stage 5
+# ------------------------------------------------------------------- stage 6
 # Full rebuild: 00_reset.sql drops the schema on the first league, then every
 # league is loaded and analysed. Expensive (~20-35 min) but self-healing.
 run_stage "build database + analysis (all leagues)" \
     "$PYTHON" backend/scripts/build_all_leagues.py --reset-local
 
-# ------------------------------------------------------------------- stage 6
+# ------------------------------------------------------------------- stage 7
 run_stage "build dashboard" \
     "$PYTHON" backend/scripts/build_dashboard.py
 
-# ------------------------------------------------------------------- stage 7
+# ------------------------------------------------------------------- stage 8
 run_stage "generate ML artifacts" \
     bash scripts/generate_ml_artifacts.sh
 

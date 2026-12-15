@@ -190,7 +190,7 @@ jobs:
           from pathlib import Path
 
           summary = Path("logs/refresh_summary.json")
-          expected = 7
+          expected = 8
           ready = False
           if summary.exists():
               data = json.loads(summary.read_text(encoding="utf-8"))
@@ -231,9 +231,21 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      - name: Verify rebuilt row counts before touching Neon
+        id: prepublish_check
+        if: ${{ !cancelled() && steps.verify.outputs.ready == 'true' }}
+        env:
+          DATABASE_URL: ${{ env.LOCAL_DATABASE_URL }}
+        run: |
+          python backend/scripts/compare_row_counts.py \
+            --snapshot "$RUNNER_TEMP/local-before-counts.json"
+          python backend/scripts/compare_row_counts.py \
+            --before "$RUNNER_TEMP/neon-before-counts.json" \
+            --after "$RUNNER_TEMP/local-before-counts.json"
+
       - name: Publish rebuilt database to Neon
         id: publish
-        if: ${{ !cancelled() && steps.verify.outputs.ready == 'true' }}
+        if: ${{ !cancelled() && steps.verify.outputs.ready == 'true' && steps.prepublish_check.outcome == 'success' }}
         continue-on-error: true
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
@@ -300,7 +312,7 @@ jobs:
             '
 
       - name: Fail when the rebuild or Neon publish failed
-        if: ${{ !cancelled() && (steps.verify.outputs.ready != 'true' || steps.publish.outcome == 'failure') }}
+        if: ${{ !cancelled() && (steps.verify.outputs.ready != 'true' || steps.prepublish_check.outcome == 'failure' || steps.publish.outcome == 'failure') }}
         run: |
           echo "::error::Aborting: the database was not rebuilt and published to Neon successfully."
           exit 1
