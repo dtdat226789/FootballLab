@@ -99,3 +99,19 @@ def test_collect_league_layout(tmp_path, stub_get, monkeypatch):
     ]
     written = sorted(p for p in tmp_path.rglob("*.json"))
     assert written == sorted(expected)
+
+
+def test_retry_wait_seconds_caps_large_values():
+    from scripts.db_common import retry_wait_seconds
+    # Huge value like 26431 is capped at 900
+    assert retry_wait_seconds("26431", 0) == 900.0
+
+
+def test_retry_wait_seconds_handles_none_and_backoff():
+    from scripts.db_common import retry_wait_seconds
+    # None uses exponential backoff 2**attempt
+    assert retry_wait_seconds(None, 0) == 1.0
+    assert retry_wait_seconds(None, 3) == 8.0
+    # Capped at max_wait
+    assert retry_wait_seconds(None, 15, max_wait=10.0) == 10.0
+

@@ -45,8 +45,8 @@ jobs:
   refresh:
     name: Refresh data, rebuild image, redeploy
     runs-on: ubuntu-latest
-    # The local rebuild took ~39 min in a full sweep; leave room for slow API days.
-    timeout-minutes: 330
+    # Increased to 360 minutes (maximum GitHub Actions job timeout) to prevent long API retries from timing out.
+    timeout-minutes: 360
     services:
       postgres:
         image: postgres:16
@@ -167,9 +167,8 @@ jobs:
       - name: Refresh data
         id: refresh
         continue-on-error: true
-        # Shorter than the job timeout so a hung run fails this step and still
-        # lets the inspect/publish/restore steps below execute.
-        timeout-minutes: 300
+        # 330 minutes; shorter than the job timeout (360) so publishing and deployment still get a chance.
+        timeout-minutes: 330
         env:
           DATABASE_URL: ${{ env.LOCAL_DATABASE_URL }}
           PYTHON: python3
@@ -230,6 +229,33 @@ jobs:
             logs/refresh_summary.json
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Show refresh diagnostics on failure
+        if: ${{ !cancelled() && (steps.refresh.outcome == 'failure' || steps.verify.outputs.ready != 'true') }}
+        run: |
+          echo "::group::Refresh Diagnostics"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("logs/refresh_summary.json")
+          if p.exists():
+              print("=== Stage Summary ===")
+              data = json.loads(p.read_text(encoding="utf-8"))
+              for s in data.get("stages", []):
+                  print(f"[{s.get('result')}] {s.get('name')} ({s.get('seconds', 0)}s)")
+          else:
+              print("No refresh_summary.json found.")
+          PY
+
+          log = "logs/refresh_latest.log"
+          if [ -f "$log" ]; then
+              echo "=== Last HTTP Status & Errors ==="
+              grep -E 'HTTP [0-9]{3}|GAVE UP|FAILED|ERROR|interrupted' "$log" | tail -30 || true
+              echo "=== Timeout Point / Last Stage ==="
+              grep -E 'stage:' "$log" | tail -1 || true
+          fi
+          echo "::endgroup::"
+          echo "::error::Please download the 'refresh-log' artifact for the full log and failure details."
 
       - name: Verify rebuilt row counts before touching Neon
         id: prepublish_check
