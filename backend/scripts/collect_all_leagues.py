@@ -62,6 +62,13 @@ CATALOG_PATH = RAW_DIR / "league_teams.json"
 
 MAX_HISTORY_DEPTH = 8
 
+# Circuit breaker: after this many leagues fail in a row, stop sweeping. A
+# throttled/downstream-dead upstream otherwise burns the whole CI step
+# timeout on retries (daily-refresh run #48, 330 min in stage 1). Five
+# consecutive failures is not a plausible healthy-upstream pattern; the
+# stage is failed at that point anyway, so aborting only saves time.
+MAX_CONSECUTIVE_LEAGUE_FAILURES = 5
+
 
 def prior_season(name: str) -> str | None:
     """Return the season one year earlier in the same label format.
@@ -239,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
         flag_args += ["--delay", str(args.delay)]
 
     results: list[dict] = []
+    consecutive_failures = 0
     python = sys.executable
     today = date.today()
     exclusions = parse_exclusions(args.exclude_season or [])
@@ -278,6 +286,17 @@ def main(argv: list[str] | None = None) -> int:
         code = run_collect(python, league, seasons, flag_args)
         status = "ok" if code == 0 else "failed"
         results.append({"league": league, "seasons": seasons, "status": status})
+        if status == "failed":
+            consecutive_failures += 1
+            if consecutive_failures >= MAX_CONSECUTIVE_LEAGUE_FAILURES:
+                print(
+                    f"ERROR collect_all_leagues: {consecutive_failures} consecutive league(s) failed; "
+                    "upstream appears throttled or unavailable, aborting the sweep instead of "
+                    "burning the remaining job timeout on retries"
+                )
+                break
+        else:
+            consecutive_failures = 0
 
     if client is not None:
         client.close()

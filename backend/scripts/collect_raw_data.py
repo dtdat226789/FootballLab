@@ -58,6 +58,12 @@ DEFAULT_VIEWS = ["classic", "luck", "goals"]
 REQUEST_DELAY_SECONDS = 2.0
 MAX_RETRIES = 6
 RETRYABLE_STATUS_CODES = (429, 500, 502, 503, 504)
+# db_common's default cap is 900s; with 6 retries that is up to ~90 min per
+# endpoint, so a persistently throttled upstream (HTTP 429) cannot finish a
+# 93-league sweep inside any job timeout (daily-refresh run #48 burned its
+# whole 330-min step in stage 1, 2026-12-17). Cap collector waits at 120s
+# and let collect_all_leagues' circuit breaker fail the stage fast instead.
+MAX_RETRY_WAIT_SECONDS = 120.0
 
 OUTPUT_DIR = ROOT_DIR / "data" / "raw"
 
@@ -99,7 +105,7 @@ def get_raw(
                 return response.content
             if response.status_code in RETRYABLE_STATUS_CODES:
                 retry_after = response.headers.get("retry-after")
-                wait = retry_wait_seconds(retry_after, attempt)
+                wait = retry_wait_seconds(retry_after, attempt, max_wait=MAX_RETRY_WAIT_SECONDS)
                 log.warning(
                     "HTTP %s %s %s; retrying in %.1fs (attempt %d/%d)",
                     response.status_code,
@@ -118,7 +124,7 @@ def get_raw(
                 params or "",
             )
             return None
-        time.sleep(retry_wait_seconds(None, attempt))
+        time.sleep(retry_wait_seconds(None, attempt, max_wait=MAX_RETRY_WAIT_SECONDS))
 
     log.error("GAVE UP %s %s after %d attempts", url, params or "", max_retries)
     return None

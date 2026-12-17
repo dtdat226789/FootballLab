@@ -41,6 +41,9 @@ log = logging.getLogger("fetch_fixture_details")
 REQUEST_DELAY_SECONDS = 0.5
 MAX_RETRIES = 3
 RETRYABLE_STATUS_CODES = (429, 500, 502, 503, 504)
+# See fetch_fixtures.py: cap Retry-After waits so a throttled upstream cannot
+# burn the whole deploy-backend job timeout on detail requests.
+MAX_RETRY_WAIT_SECONDS = 120.0
 
 FIXTURES_DIR = ROOT_DIR / "data" / "raw" / "fixtures"
 DETAILS_DIR = FIXTURES_DIR / "details"
@@ -112,7 +115,7 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
                 return response.json()
             if response.status_code in RETRYABLE_STATUS_CODES:
                 retry_after = response.headers.get("retry-after")
-                wait = retry_wait_seconds(retry_after, attempt)
+                wait = retry_wait_seconds(retry_after, attempt, max_wait=MAX_RETRY_WAIT_SECONDS)
                 log.warning(
                     "HTTP %s %s; retrying in %.1fs (attempt %d/%d)",
                     response.status_code, url, wait, attempt + 1, MAX_RETRIES,
@@ -121,7 +124,7 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
                 continue
             log.error("HTTP %s %s (match unavailable; skipping)", response.status_code, url)
             return None
-        time.sleep(retry_wait_seconds(None, attempt))
+        time.sleep(retry_wait_seconds(None, attempt, max_wait=MAX_RETRY_WAIT_SECONDS))
 
     log.error("GAVE UP %s after %d attempts", url, MAX_RETRIES)
     return None

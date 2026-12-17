@@ -151,6 +151,12 @@ jobs:
           exit 0
 
       - name: Collect upcoming fixtures
+        # Bounded so a throttled upstream fails this step in ~25 min instead
+        # of consuming the whole 60-min job and getting cancelled (run #14).
+        # Healthy upstream completes the whole job in ~12 min (run #12).
+        # Do not dispatch daily-refresh while this runs: both share the same
+        # upstream API key and overlapping sweeps provoke HTTP 429 storms.
+        timeout-minutes: 25
         env:
           FOOTBALL_CHARTS_API_KEY: ${{ secrets.FOOTBALL_CHARTS_API_KEY }}
         run: |

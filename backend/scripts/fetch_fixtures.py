@@ -49,6 +49,11 @@ log = logging.getLogger("fetch_fixtures")
 REQUEST_DELAY_SECONDS = float(os.getenv("FETCH_DELAY_SECONDS", "2.0"))
 MAX_RETRIES = 3
 RETRYABLE_STATUS_CODES = (429, 500, 502, 503, 504)
+# deploy-backend.yml gives this step a bounded slice of a 60-minute job, and
+# db_common's default 900s cap let one throttled league burn the whole hour
+# (run #14, 2026-12-17). Cap fixture-fetch waits at 120s: give up on the
+# league and fail fast instead of hanging until the job timeout cancels us.
+MAX_RETRY_WAIT_SECONDS = 120.0
 
 OUTPUT_DIR = ROOT_DIR / "data" / "raw" / "fixtures"
 CATALOG_PATH = ROOT_DIR / "data" / "raw" / "leagues.json"
@@ -94,7 +99,7 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
                 return response.json()
             if response.status_code in RETRYABLE_STATUS_CODES:
                 retry_after = response.headers.get("retry-after")
-                wait = retry_wait_seconds(retry_after, attempt)
+                wait = retry_wait_seconds(retry_after, attempt, max_wait=MAX_RETRY_WAIT_SECONDS)
                 log.warning(
                     "HTTP %s %s; retrying in %.1fs (attempt %d/%d)",
                     response.status_code,
@@ -107,7 +112,7 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
                 continue
             log.error("HTTP %s %s (endpoint unavailable; skipping)", response.status_code, url)
             return None
-        time.sleep(retry_wait_seconds(None, attempt))
+        time.sleep(retry_wait_seconds(None, attempt, max_wait=MAX_RETRY_WAIT_SECONDS))
 
     log.error("GAVE UP %s after %d attempts", url, MAX_RETRIES)
     return None

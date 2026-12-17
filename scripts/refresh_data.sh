@@ -270,6 +270,10 @@ run_stage() {
     # Mark the stage as running so an interrupted summary can name the timeout
     # point; the marker is removed as soon as the stage records its result.
     printf '%s\t%s\n' "$name" "$t0" > "$CURRENT_STAGE_FILE"
+    # Persist an interrupted-stage summary immediately: a CI step timeout
+    # SIGKILLs the process tree, so the EXIT trap may never run (run #48
+    # left no refresh_summary.json at all).
+    write_refresh_summary
     if [ "$DRY_RUN" -eq 1 ]; then
         code=0
     else

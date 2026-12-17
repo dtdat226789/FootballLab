@@ -115,3 +115,25 @@ def test_retry_wait_seconds_handles_none_and_backoff():
     # Capped at max_wait
     assert retry_wait_seconds(None, 15, max_wait=10.0) == 10.0
 
+
+
+def test_get_raw_caps_retry_after_waits_at_collector_cap(monkeypatch):
+    # Run #48 (2026-12-17): 900s default cap x 6 retries per endpoint made a
+    # throttled 93-league sweep exceed the whole 330-min CI step. The
+    # collector passes its own 120s cap.
+    import scripts.collect_raw_data as crd
+
+    waits = []
+    monkeypatch.setattr(crd.time, "sleep", lambda s: waits.append(s))
+
+    class FakeResponse:
+        status_code = 429
+        headers = {"retry-after": "26431"}
+        content = b""
+
+    class FakeClient:
+        def get(self, url, params=None):
+            return FakeResponse()
+
+    assert crd.get_raw(FakeClient(), "/leagues/premier/results/", {"season": "2026-2027"}, max_retries=2) is None
+    assert waits == [120.0, 120.0]

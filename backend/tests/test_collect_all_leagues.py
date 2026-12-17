@@ -182,3 +182,15 @@ def test_main_backfill_skips_when_nothing_missing(monkeypatch, capsys):
     assert cal.main(["--league", "premier", "--backfill-history"]) == 0
     assert "no missing history to backfill" in capsys.readouterr().out
     run_collect.assert_not_called()
+
+
+def test_main_circuit_breaker_aborts_after_consecutive_failures(monkeypatch, capsys):
+    catalog = {f"league{i}": {"teams": 10, "seasons": ["2026-2027"]} for i in range(9)}
+    monkeypatch.setattr(cal, "load_catalog", lambda path: catalog)
+    monkeypatch.setattr(cal, "league_season_dirs", lambda league: [])
+    calls = []
+    monkeypatch.setattr(cal, "run_collect", lambda *a, **k: calls.append(a) or 1)
+    assert cal.main([]) == 1
+    out = capsys.readouterr().out
+    assert len(calls) == cal.MAX_CONSECUTIVE_LEAGUE_FAILURES
+    assert "aborting the sweep" in out
