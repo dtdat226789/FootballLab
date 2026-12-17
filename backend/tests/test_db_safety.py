@@ -35,7 +35,20 @@ def test_compare_counts_reports_data_loss():
         {"matches": 10, "teams": 20, "seasons": 3},
         {"matches": 9, "teams": 20, "seasons": 1},
     )
-    assert issues == ["matches: 10 -> 9", "seasons: 3 -> 1"]
+    assert issues == [
+        {"table": "matches", "before": 10, "after": 9, "delta": -1, "kind": "core"},
+        {"table": "seasons", "before": 3, "after": 1, "delta": -2, "kind": "core"},
+    ]
+
+
+def test_compare_counts_classifies_tail_tables_as_non_blocking():
+    issues = compare_counts(
+        {"matches": 10, "goal_timing": 50, "raw_payloads": 7},
+        {"matches": 10, "goal_timing": 40, "raw_payloads": 7},
+    )
+    assert issues == [
+        {"table": "goal_timing", "before": 50, "after": 40, "delta": -10, "kind": "tail"}
+    ]
 
 
 def test_reset_drops_the_migration_ledger():

@@ -55,6 +55,111 @@ def test_unusable_reports_block():
     assert result["missing"] == ["premier"]
 
 
+def _write_report(report_dir, league, issues):
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / f"{league}.json").write_text(
+        json.dumps({"scope": {"league": league}, "overall": {"errors": 0, "warnings": 0}, "issues": issues}),
+        encoding="utf-8",
+    )
+
+
+def _write_known(path, entries):
+    path.write_text(json.dumps({"issues": entries}), encoding="utf-8")
+    return path
+
+
+def _error(code="RESULTS_GOALLESS_SCORE", league="ireland2", season="2025", match_id=159498):
+    return {
+        "code": code,
+        "severity": "ERROR",
+        "league": league,
+        "season": season,
+        "file": f"data/raw/{league}/{season}/results.json",
+        "details": {"match_id": match_id},
+        "examples": [],
+    }
+
+
+def test_signature_known_issue_downgrades_count_regression(tmp_path):
+    tally = write_tally(tmp_path / "tally.txt", [("ireland2", 2, 18)])
+    baseline = tmp_path / "baseline.json"
+    baseline.write_text(json.dumps({"counts": {"ireland2": [1, 18]}}), encoding="utf-8")
+    status = tmp_path / "status.json"
+    report_dir = tmp_path / "by-league"
+    _write_report(report_dir, "ireland2", [_error(), _error(match_id=159979, season="2021")])
+    known = _write_known(
+        tmp_path / "known.json",
+        [
+            {"code": "RESULTS_GOALLESS_SCORE", "league": "ireland2", "season": "2025", "match_id": "159498", "file": "data/raw/ireland2/2025/results.json"},
+            {"code": "RESULTS_GOALLESS_SCORE", "league": "ireland2", "season": "2021", "match_id": "159979", "file": "data/raw/ireland2/2021/results.json"},
+        ],
+    )
+    assert vb.main([
+        "--tally", str(tally), "--baseline", str(baseline), "--status", str(status),
+        "--report-dir", str(report_dir), "--known-issues", str(known),
+    ]) == 0
+    result = json.loads(status.read_text())
+    assert result["blocking"] is False
+    assert result["signature_check"]["unknown_count"] == 0
+
+
+def test_signature_unknown_blocks_even_without_baseline(tmp_path):
+    # Clean CI has no count baseline; an unknown signature must still block.
+    tally = write_tally(tmp_path / "tally.txt", [("premier", 1, 0)])
+    baseline = tmp_path / "baseline.json"
+    status = tmp_path / "status.json"
+    report_dir = tmp_path / "by-league"
+    _write_report(report_dir, "premier", [_error(code="BOGUS_NEW", league="premier", season="2026-2027", match_id=1)])
+    known = _write_known(tmp_path / "known.json", [])
+    assert vb.main([
+        "--tally", str(tally), "--baseline", str(baseline), "--status", str(status),
+        "--report-dir", str(report_dir), "--known-issues", str(known),
+    ]) == 0
+    result = json.loads(status.read_text())
+    assert result["blocking"] is True
+    assert not baseline.exists()
+
+
+def test_signature_known_code_in_new_season_is_recorded_not_blocking(tmp_path):
+    tally = write_tally(tmp_path / "tally.txt", [("ireland2", 1, 0)])
+    baseline = tmp_path / "baseline.json"
+    status = tmp_path / "status.json"
+    report_dir = tmp_path / "by-league"
+    # Same code/league as a known entry, but a season with no known entry yet.
+    _write_report(report_dir, "ireland2", [_error(season="2027", match_id=999001)])
+    known = _write_known(
+        tmp_path / "known.json",
+        [{"code": "RESULTS_GOALLESS_SCORE", "league": "ireland2", "season": "2025", "match_id": "159498", "file": "data/raw/ireland2/2025/results.json"}],
+    )
+    assert vb.main([
+        "--tally", str(tally), "--baseline", str(baseline), "--status", str(status),
+        "--report-dir", str(report_dir), "--known-issues", str(known),
+    ]) == 0
+    result = json.loads(status.read_text())
+    assert result["blocking"] is False
+    assert result["signature_check"]["forgiven_new_season_count"] == 1
+    assert result["signature_check"]["unknown_count"] == 0
+
+
+def test_signature_new_match_in_known_season_still_blocks(tmp_path):
+    tally = write_tally(tmp_path / "tally.txt", [("ireland2", 1, 0)])
+    baseline = tmp_path / "baseline.json"
+    status = tmp_path / "status.json"
+    report_dir = tmp_path / "by-league"
+    _write_report(report_dir, "ireland2", [_error(season="2025", match_id=424242)])
+    known = _write_known(
+        tmp_path / "known.json",
+        [{"code": "RESULTS_GOALLESS_SCORE", "league": "ireland2", "season": "2025", "match_id": "159498", "file": "data/raw/ireland2/2025/results.json"}],
+    )
+    assert vb.main([
+        "--tally", str(tally), "--baseline", str(baseline), "--status", str(status),
+        "--report-dir", str(report_dir), "--known-issues", str(known),
+    ]) == 0
+    result = json.loads(status.read_text())
+    assert result["blocking"] is True
+    assert result["signature_check"]["unknown_count"] == 1
+
+
 def test_main_updates_baseline_only_on_a_clean_run(tmp_path):
     tally = write_tally(tmp_path / "tally.txt", [("premier", 2, 3)])
     baseline = tmp_path / "baseline.json"

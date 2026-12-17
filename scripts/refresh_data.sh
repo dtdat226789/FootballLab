@@ -11,8 +11,11 @@
 #   7. build_dashboard.py                                all-league HTML dashboard
 #   8. generate_ml_artifacts.sh                          dataset, gated model, predictions
 #
-# Driven by the "FootballDataRefresh" Windows scheduled task (install_task.ps1),
-# which wakes this distro through wsl.exe. Also runnable by hand:
+# GitHub Actions (daily-refresh.yml) is the only scheduled publisher to
+# Neon/Render and drives this script in CI. Locally it is run manually
+# (the Windows "FootballDataRefresh" task, if installed, is demoted to a
+# weekly local-only refresh -- see scripts/install_task.ps1). Local runs
+# write only to the local Postgres in .env, never to Neon.
 #
 #   bash scripts/refresh_data.sh [--dry-run] [--force]
 #
@@ -289,9 +292,12 @@ run_stage "collect raw (active seasons)" \
     "$PYTHON" backend/scripts/collect_all_leagues.py --active-only --overwrite --delay 3
 
 # ------------------------------------------------------------------- stage 2
+# Known-upstream-bad seasons excluded from backfill (one per reason).
+# ireland2:2019 — match 275917 has impossible HT/FT (0:2 -> 2:1) in the upstream API.
 run_stage "backfill missing history (up to 8 seasons)" \
     "$PYTHON" backend/scripts/collect_all_leagues.py \
-        --backfill-history --backfill-depth 8 --overwrite --delay 3
+        --backfill-history --backfill-depth 8 --overwrite --delay 3 \
+        --exclude-season ireland2:2019
 
 # ------------------------------------------------------------------- stage 3
 run_stage "fetch fixtures" \
@@ -362,8 +368,11 @@ print('\\n'.join(sorted(k for k,v in c.items() if int(v.get('teams',0))>0)))" "$
 
     # validate_raw_data.py exits 1 when it finds errors; the baseline decides
     # whether those errors are a new regression or part of the known backlog.
+    KNOWN_ISSUES="data/validation/known_issues.json"
     "$PYTHON" backend/scripts/validation_baseline.py \
-        --tally "$tally" --baseline "$BASELINE_FILE" --status "$VALIDATION_STATUS"
+        --tally "$tally" --baseline "$BASELINE_FILE" --status "$VALIDATION_STATUS" \
+        --report-dir "$BY_LEAGUE" \
+        --known-issues "$KNOWN_ISSUES"
     rm -f "$tally"
     blocked="$("$PYTHON" -c "import json,sys
 print('1' if json.load(open(sys.argv[1])).get('blocking') else '0')" "$VALIDATION_STATUS")"

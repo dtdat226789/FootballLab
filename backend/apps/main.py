@@ -21,7 +21,7 @@ from fastapi.responses import JSONResponse
 from . import common
 from .security import install_security
 from .routers import analysis, catalog, dashboard, fixtures, kpi, matches, standings, teams
-from db_common import DatabaseNotConfigured
+from db_common import DatabaseNotConfigured, get_conn
 
 API_VERSION = "1.0.0"
 
@@ -59,6 +59,29 @@ def create_app() -> FastAPI:
     # Backward-compatible aliases (pre-refactor unprefixed paths).
     app.include_router(analysis.legacy, prefix="")
 
+    def _latest_match_date() -> str | None:
+        try:
+            conn = get_conn()
+        except Exception:
+            return None
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT max(match_date)::text FROM matches")
+                row = cur.fetchone()
+            conn.rollback()
+            return row[0] if row and row[0] else None
+        except Exception:
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+            return None
+        finally:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
     def _health() -> dict:
         return {
             "status": "ok",
@@ -66,6 +89,7 @@ def create_app() -> FastAPI:
             "default_league_name": common.league_name(common.DEFAULT_LEAGUE),
             "n_leagues": len(common.LEAGUE_CONFIG),
             "modules": common.MODULE_NAMES,
+            "latest_match_date": _latest_match_date(),
         }
 
     @app.get("/health")

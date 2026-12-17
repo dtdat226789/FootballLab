@@ -1,0 +1,1772 @@
+{
+  "version": 1,
+  "issues": [
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "algir1",
+      "season": "2020-2021",
+      "match_id": "149561",
+      "file": "data/raw/algir1/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "algir1",
+      "season": "2020-2021",
+      "match_id": "149490",
+      "file": "data/raw/algir1/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "algir1",
+      "season": "2023-2024",
+      "match_id": "149198",
+      "file": "data/raw/algir1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "australia",
+      "season": "2021-2022",
+      "match_id": "111713",
+      "file": "data/raw/australia/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "australia",
+      "season": "2021-2022",
+      "match_id": "111711",
+      "file": "data/raw/australia/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "austria2",
+      "season": "2024-2025",
+      "match_id": "87800",
+      "file": "data/raw/austria2/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "austria2",
+      "season": "2024-2025",
+      "match_id": "87709",
+      "file": "data/raw/austria2/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "austria2",
+      "season": "2025-2026",
+      "match_id": "86644",
+      "file": "data/raw/austria2/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "azer",
+      "season": "2025-2026",
+      "match_id": "153029",
+      "file": "data/raw/azer/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "belgium1",
+      "season": "2021-2022",
+      "match_id": "128754",
+      "file": "data/raw/belgium1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "belgium1",
+      "season": "2021-2022",
+      "match_id": "128715",
+      "file": "data/raw/belgium1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "belgium1",
+      "season": "2021-2022",
+      "match_id": "128603",
+      "file": "data/raw/belgium1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "belgium1",
+      "season": "2022-2023",
+      "match_id": "129087",
+      "file": "data/raw/belgium1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "belgium1",
+      "season": "2022-2023",
+      "match_id": "129061",
+      "file": "data/raw/belgium1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "belgium1",
+      "season": "2024-2025",
+      "match_id": "129924",
+      "file": "data/raw/belgium1/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "bulgaria1",
+      "season": "2025-2026",
+      "match_id": "85450",
+      "file": "data/raw/bulgaria1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "cha",
+      "season": "2025-2026",
+      "match_id": "197525",
+      "file": "data/raw/cha/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139797",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139532",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139528",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139516",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139515",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139522",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139520",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139511",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "china",
+      "season": "2022",
+      "match_id": "139509",
+      "file": "data/raw/china/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "czech1",
+      "season": "2025-2026",
+      "match_id": "210798",
+      "file": "data/raw/czech1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "czech3a",
+      "season": "2022-2023",
+      "match_id": "101457",
+      "file": "data/raw/czech3a/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "czech3b",
+      "season": "2024-2025",
+      "match_id": "166085",
+      "file": "data/raw/czech3b/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "czech3b",
+      "season": "2024-2025",
+      "match_id": "166076",
+      "file": "data/raw/czech3b/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "egypt",
+      "season": "2023-2024",
+      "match_id": "179020",
+      "file": "data/raw/egypt/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "egypt",
+      "season": "2024-2025",
+      "match_id": "179647",
+      "file": "data/raw/egypt/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "finland1",
+      "season": "2022",
+      "match_id": "182968",
+      "file": "data/raw/finland1/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france2",
+      "season": "2020-2021",
+      "match_id": "114840",
+      "file": "data/raw/france2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france2",
+      "season": "2021-2022",
+      "match_id": "113519",
+      "file": "data/raw/france2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france2",
+      "season": "2022-2023",
+      "match_id": "113864",
+      "file": "data/raw/france2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france2",
+      "season": "2023-2024",
+      "match_id": "114272",
+      "file": "data/raw/france2/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france3",
+      "season": "2021-2022",
+      "match_id": "110271",
+      "file": "data/raw/france3/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france3",
+      "season": "2021-2022",
+      "match_id": "110152",
+      "file": "data/raw/france3/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france3",
+      "season": "2022-2023",
+      "match_id": "110716",
+      "file": "data/raw/france3/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france3",
+      "season": "2022-2023",
+      "match_id": "110715",
+      "file": "data/raw/france3/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france3",
+      "season": "2022-2023",
+      "match_id": "110489",
+      "file": "data/raw/france3/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "france3",
+      "season": "2025-2026",
+      "match_id": "197556",
+      "file": "data/raw/france3/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "germany-north",
+      "season": "2022-2023",
+      "match_id": "164114",
+      "file": "data/raw/germany-north/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "germany-north",
+      "season": "2022-2023",
+      "match_id": "163989",
+      "file": "data/raw/germany-north/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "germany-north",
+      "season": "2023-2024",
+      "match_id": "164596",
+      "file": "data/raw/germany-north/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "germany1",
+      "season": "2024-2025",
+      "match_id": "134850",
+      "file": "data/raw/germany1/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "germany3",
+      "season": "2022-2023",
+      "match_id": "76986",
+      "file": "data/raw/germany3/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece1",
+      "season": "2023-2024",
+      "match_id": "176233",
+      "file": "data/raw/greece1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece1",
+      "season": "2023-2024",
+      "match_id": "176132",
+      "file": "data/raw/greece1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "103376",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "103267",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "103256",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "103087",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "102926",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "102907",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "102892",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "greece2",
+      "season": "2021-2022",
+      "match_id": "102891",
+      "file": "data/raw/greece2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "hungary1",
+      "season": "2020-2021",
+      "match_id": "184557",
+      "file": "data/raw/hungary1/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "hungary2",
+      "season": "2020-2021",
+      "match_id": "123116",
+      "file": "data/raw/hungary2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "hungary2",
+      "season": "2020-2021",
+      "match_id": "123099",
+      "file": "data/raw/hungary2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "hungary2",
+      "season": "2020-2021",
+      "match_id": "123093",
+      "file": "data/raw/hungary2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "hungary2",
+      "season": "2022-2023",
+      "match_id": "122462",
+      "file": "data/raw/hungary2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "india1",
+      "season": "2023-2024",
+      "match_id": "85064",
+      "file": "data/raw/india1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "ireland1",
+      "season": "2021",
+      "match_id": "97132",
+      "file": "data/raw/ireland1/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "ireland2",
+      "season": "2021",
+      "match_id": "159979",
+      "file": "data/raw/ireland2/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "ireland2",
+      "season": "2025",
+      "match_id": "159498",
+      "file": "data/raw/ireland2/2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "italy1",
+      "season": "2020-2021",
+      "match_id": "90273",
+      "file": "data/raw/italy1/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "italy19",
+      "season": "2023-2024",
+      "match_id": "188758",
+      "file": "data/raw/italy19/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "italy19",
+      "season": "2023-2024",
+      "match_id": "188507",
+      "file": "data/raw/italy19/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "italy2",
+      "season": "2020-2021",
+      "match_id": "148043",
+      "file": "data/raw/italy2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "italy2",
+      "season": "2024-2025",
+      "match_id": "148446",
+      "file": "data/raw/italy2/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "italy3b",
+      "season": "2020-2021",
+      "match_id": "136624",
+      "file": "data/raw/italy3b/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "italy3b",
+      "season": "2020-2021",
+      "match_id": "136528",
+      "file": "data/raw/italy3b/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "japan1",
+      "season": "2021",
+      "match_id": "128000",
+      "file": "data/raw/japan1/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "korea1",
+      "season": "2021",
+      "match_id": "79276",
+      "file": "data/raw/korea1/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "kuwait",
+      "season": "2022-2023",
+      "match_id": "102376",
+      "file": "data/raw/kuwait/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215206",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215205",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215200",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215198",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215195",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215192",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215189",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215186",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215181",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215178",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215176",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215170",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215167",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215165",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215160",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2021",
+      "match_id": "215156",
+      "file": "data/raw/latvia/2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2022",
+      "match_id": "214935",
+      "file": "data/raw/latvia/2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "latvia",
+      "season": "2026",
+      "match_id": "237458",
+      "file": "data/raw/latvia/2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "lithuania",
+      "season": "2023",
+      "match_id": "130591",
+      "file": "data/raw/lithuania/2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "lithuania",
+      "season": "2024",
+      "match_id": "130391",
+      "file": "data/raw/lithuania/2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "lithuania",
+      "season": "2026",
+      "match_id": "213027",
+      "file": "data/raw/lithuania/2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "national",
+      "season": "2025-2026",
+      "match_id": "198007",
+      "file": "data/raw/national/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "national",
+      "season": "2026-2027",
+      "match_id": "235147",
+      "file": "data/raw/national/2026-2027/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "north",
+      "season": "2025-2026",
+      "match_id": "197257",
+      "file": "data/raw/north/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "north",
+      "season": "2025-2026",
+      "match_id": "200124",
+      "file": "data/raw/north/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "north",
+      "season": "2025-2026",
+      "match_id": "205681",
+      "file": "data/raw/north/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "norway",
+      "season": "2025",
+      "match_id": "197428",
+      "file": "data/raw/norway/2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "poland1",
+      "season": "2022-2023",
+      "match_id": "172130",
+      "file": "data/raw/poland1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "poland2",
+      "season": "2024-2025",
+      "match_id": "108142",
+      "file": "data/raw/poland2/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "poland2",
+      "season": "2025-2026",
+      "match_id": "207332",
+      "file": "data/raw/poland2/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "80024",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79900",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79888",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79874",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79863",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79859",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79843",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79837",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79824",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79813",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79805",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79796",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79783",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79770",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2021-2022",
+      "match_id": "79760",
+      "file": "data/raw/primera1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "primera1",
+      "season": "2023-2024",
+      "match_id": "80644",
+      "file": "data/raw/primera1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "romania1",
+      "season": "2020-2021",
+      "match_id": "121397",
+      "file": "data/raw/romania1/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "russia",
+      "season": "2020-2021",
+      "match_id": "82346",
+      "file": "data/raw/russia/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "russia",
+      "season": "2020-2021",
+      "match_id": "82339",
+      "file": "data/raw/russia/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "russia",
+      "season": "2022-2023",
+      "match_id": "81761",
+      "file": "data/raw/russia/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi1",
+      "season": "2024-2025",
+      "match_id": "61195",
+      "file": "data/raw/saudi1/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi2",
+      "season": "2020-2021",
+      "match_id": "138258",
+      "file": "data/raw/saudi2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi2",
+      "season": "2021-2022",
+      "match_id": "137453",
+      "file": "data/raw/saudi2/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi2",
+      "season": "2022-2023",
+      "match_id": "137762",
+      "file": "data/raw/saudi2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi2",
+      "season": "2023-2024",
+      "match_id": "138062",
+      "file": "data/raw/saudi2/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi2",
+      "season": "2023-2024",
+      "match_id": "138050",
+      "file": "data/raw/saudi2/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi2",
+      "season": "2025-2026",
+      "match_id": "199813",
+      "file": "data/raw/saudi2/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "saudi2",
+      "season": "2025-2026",
+      "match_id": "200251",
+      "file": "data/raw/saudi2/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "scot1",
+      "season": "2026-2027",
+      "match_id": "235333",
+      "file": "data/raw/scot1/2026-2027/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "segunda1",
+      "season": "2025-2026",
+      "match_id": "197749",
+      "file": "data/raw/segunda1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "segunda4",
+      "season": "2021-2022",
+      "match_id": "151754",
+      "file": "data/raw/segunda4/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "segunda4",
+      "season": "2021-2022",
+      "match_id": "151688",
+      "file": "data/raw/segunda4/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "segunda5",
+      "season": "2022-2023",
+      "match_id": "158372",
+      "file": "data/raw/segunda5/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "serbia1",
+      "season": "2020-2021",
+      "match_id": "98440",
+      "file": "data/raw/serbia1/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "serbia1",
+      "season": "2021-2022",
+      "match_id": "97470",
+      "file": "data/raw/serbia1/2021-2022/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "serbia1",
+      "season": "2023-2024",
+      "match_id": "98037",
+      "file": "data/raw/serbia1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "serbia1",
+      "season": "2025-2026",
+      "match_id": "97283",
+      "file": "data/raw/serbia1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "slovenia1",
+      "season": "2020-2021",
+      "match_id": "171506",
+      "file": "data/raw/slovenia1/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "slovenia1",
+      "season": "2023-2024",
+      "match_id": "171307",
+      "file": "data/raw/slovenia1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "slovenia1",
+      "season": "2023-2024",
+      "match_id": "171226",
+      "file": "data/raw/slovenia1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "slovenia1",
+      "season": "2025-2026",
+      "match_id": "210527",
+      "file": "data/raw/slovenia1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "south",
+      "season": "2026-2027",
+      "match_id": "235370",
+      "file": "data/raw/south/2026-2027/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "spain2",
+      "season": "2020-2021",
+      "match_id": "75917",
+      "file": "data/raw/spain2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "sweden2",
+      "season": "2026",
+      "match_id": "213652",
+      "file": "data/raw/sweden2/2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "swiss1",
+      "season": "2022-2023",
+      "match_id": "93954",
+      "file": "data/raw/swiss1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "swiss2",
+      "season": "2024-2025",
+      "match_id": "169233",
+      "file": "data/raw/swiss2/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180332",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180324",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180322",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180316",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180307",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180306",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180299",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180297",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180288",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180289",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180279",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180277",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180271",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180265",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180264",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180251",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180253",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180245",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180243",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180237",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180235",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180226",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180227",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180220",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180216",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180208",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180207",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180198",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2022-2023",
+      "match_id": "180200",
+      "file": "data/raw/turkey1/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2023-2024",
+      "match_id": "180767",
+      "file": "data/raw/turkey1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey1",
+      "season": "2024-2025",
+      "match_id": "181477",
+      "file": "data/raw/turkey1/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2020-2021",
+      "match_id": "118823",
+      "file": "data/raw/turkey2/2020-2021/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118133",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118132",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118122",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118125",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118112",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118108",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118100",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118098",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118088",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118091",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118082",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118083",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118076",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118072",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118065",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118064",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118054",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118057",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118049",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118046",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118041",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118029",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118024",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118016",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118012",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118009",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "118005",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2022-2023",
+      "match_id": "117998",
+      "file": "data/raw/turkey2/2022-2023/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2024-2025",
+      "match_id": "119330",
+      "file": "data/raw/turkey2/2024-2025/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "turkey2",
+      "season": "2025-2026",
+      "match_id": "196237",
+      "file": "data/raw/turkey2/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "wfrance1",
+      "season": "2023-2024",
+      "match_id": "88333",
+      "file": "data/raw/wfrance1/2023-2024/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "wfrance1",
+      "season": "2025-2026",
+      "match_id": "195839",
+      "file": "data/raw/wfrance1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "wfrance1",
+      "season": "2025-2026",
+      "match_id": "87955",
+      "file": "data/raw/wfrance1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "wfrance1",
+      "season": "2025-2026",
+      "match_id": "87952",
+      "file": "data/raw/wfrance1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    },
+    {
+      "code": "RESULTS_GOALLESS_SCORE",
+      "league": "wfrance1",
+      "season": "2025-2026",
+      "match_id": "87945",
+      "file": "data/raw/wfrance1/2025-2026/results.json",
+      "reason": "accepted historical/upstream data-quality backlog (recorded 2026-12-16)"
+    }
+  ],
+  "excluded_seasons": [
+    {
+      "league": "ireland2",
+      "season": "2019",
+      "reason": "match 275917 HT 0:2 > FT 2:1 upstream; dropped from dataset 2026-12-16 (see scripts/refresh_data.sh --exclude-season)"
+    }
+  ]
+}

@@ -266,13 +266,20 @@ The Worker adds CSP, HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: 
 bash scripts/refresh_data.sh [--dry-run] [--force]
 ```
 
-Seven stages, in order: collect raw (active seasons), fetch fixtures, fetch fixture details, validate raw (per league), build database + analysis (all leagues), build dashboard, generate ML artifacts. The script runs at most once per calendar day (a stamp file records the last fully successful run) and `--force` overrides the stamp. Stages fail soft: a failure is logged and the next stage still runs, but no stamp is written, so the next trigger retries. It never touches git.
+Eight stages, in order: collect raw (active seasons), backfill missing history (up to 8 older seasons), fetch fixtures, fetch fixture details, validate raw (per league), build database + analysis (all leagues), build dashboard, generate ML artifacts. The script runs at most once per calendar day (a stamp file records the last fully successful run) and `--force` overrides the stamp. Stages fail soft: a failure is logged and the next stage still runs, but no stamp is written, so the next trigger retries. It never touches git.
 
+**GitHub Actions is the only scheduled publisher to Neon/Render** (`daily-refresh.yml`, daily 18:00 UTC / 01:00 ICT, or manual `workflow_dispatch` with `force`). The Windows task is intentionally not scheduled: it only wrote to local Postgres and doubled upstream API load. For local data, run the script manually.
+
+- CI restores the `raw-data` artifact from the last *successful* run before refreshing and uploads it after, so collection is incremental instead of refetching 93 leagues from zero.
 - Each stage appends its result to `logs/.stage_results.tsv`; the final `logs/refresh_summary.json` is written once at the end.
 - CI refuses to publish or deploy unless every stage reports `ok`, so a late failure cannot be masked by a successful database line.
-- The validator exits non-zero on errors, but the known backlog is tracked in `logs/.validation_baseline.json`: only new regressions, new leagues with errors and unreadable reports fail. A clean CI checkout records counts rather than blocking on historical issues.
+- A completeness report (`logs/collection_report.json`) records which leagues/seasons are present before publish.
+- Publish row-count guard is split: **core** tables (`matches`, `teams`, `standings`, leagues/seasons/aliases, predictions) block on any row loss; **tail/derived** tables (`raw_payloads`, `goal_timing`, projections, `track_*`) warn but do not block. `compare_row_counts.py` prints the delta and kind.
+- Publish diagnostics (`publish-diagnostics` artifact: publish log + before/local/after count snapshots) are uploaded on every publish attempt; failures are surfaced as `::error` annotations.
+- The validator exits non-zero on errors, but the known backlog is tracked in `logs/.validation_baseline.json` and accepted signatures in `data/validation/known_issues.json`: unknown signatures (new codes, or new matches in already-known seasons) or unreadable reports fail; a known code in a brand-new season is recorded, not blocking. A clean CI checkout records counts rather than blocking on historical issues. Known-upstream-bad backfill seasons can be excluded explicitly (`--exclude-season league:season`).
 - `deploy-backend.yml` and `daily-refresh.yml` tag the running `latest` image as `previous`, poll `/health` after the Render deploy hook, and restore `previous` to `latest` plus re-trigger the hook if the new image never becomes healthy.
-- On Windows, `scripts/install_task.ps1` registers the refresh as a scheduled task that wakes WSL (daily at 06:00 by default); `scripts/uninstall_task.ps1` removes it.
+- `/health` and `/api/v1/health` expose `latest_match_date` so staleness is observable.
+- On Windows, `scripts/install_task.ps1` can register a local refresh task, but the project default is no scheduled local task; `scripts/uninstall_task.ps1` removes it.
 
 ## Testing
 
@@ -294,7 +301,7 @@ cd frontend && npm run check         # lint + typecheck + test
 | `ci.yml` | every push and pull request | **backend** (Python 3.12, PostgreSQL 16, ruff, DB build from the committed sample, gated ML artifacts, pytest with an empty API key); **worker** (Node 24, `npm test`); **frontend** (Node 24, `npm ci`, lint, typecheck, test, build) |
 | `deploy-web.yml` | `main` pushes touching `frontend/**`, `worker/**`, `wrangler.jsonc` or the workflow | Build and deploy the SPA + Worker to Cloudflare with Wrangler `4.165.0` |
 | `deploy-backend.yml` | `main` pushes touching backend/ML/SQL/Docker/dependencies | Lint, DB build, ML artifacts, tests, collect fixtures, build/push image, redeploy Render, health check and rollback |
-| `daily-refresh.yml` | daily at 18:00 UTC (01:00 ICT) or manual | Local build + tests, seven-stage refresh, Neon publish with rollback, image build, Render redeploy |
+| `daily-refresh.yml` | daily at 18:00 UTC (01:00 ICT) or manual | Local build + tests, eight-stage refresh (incl. backfill), raw-data artifact cache, Neon publish with rollback + diagnostics, image build, Render redeploy, freshness check |
 
 Release checklist:
 

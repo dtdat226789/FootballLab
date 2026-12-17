@@ -1,7 +1,14 @@
 <#
 .SYNOPSIS
     Registers the "FootballDataRefresh" Windows scheduled task that keeps the
-    football dataset current.
+    LOCAL football dataset current.
+
+    IMPORTANT: GitHub Actions (daily-refresh.yml) is the only scheduled
+    publisher to Neon/Render. This task only writes to local Postgres and
+    consumes the same upstream API key, so running it daily doubles upstream
+    load and caused partial collections. Default cadence is weekly
+    (-DaysInterval 7); prefer running scripts/refresh_data.sh manually when
+    you need fresh local data.
 
 .DESCRIPTION
     The task wakes the WSL distro through wsl.exe and runs
@@ -38,7 +45,12 @@
     when the refresh script lives elsewhere.
 
 .PARAMETER DailyTime
-    HH:mm for the daily calendar trigger. Default: 06:00
+    HH:mm for the calendar trigger. Default: 06:00
+
+.PARAMETER DaysInterval
+    Days between calendar-trigger runs. Default: 7 (weekly, demoted).
+    Use 1 only if you deliberately want a daily LOCAL refresh knowing it
+    shares the upstream API key with GitHub Actions.
 
 .PARAMETER LogonDelayMinutes
     Delay after logon before running, so WSL boots and Wi-Fi connects.
@@ -69,10 +81,16 @@ param(
     [string]$LinuxPath       = '',
     [ValidatePattern('^\d{2}:\d{2}$')]
     [string]$DailyTime       = '06:00',
+    [ValidateRange(1, 365)]
+    [int]$DaysInterval       = 7,
     [int]$LogonDelayMinutes  = 3,
     [string]$TimeLimit       = 'PT2H',
     [switch]$PrintOnly
 )
+
+if ($DaysInterval -eq 1) {
+    Write-Warning "Daily LOCAL refresh selected (-DaysInterval 1). GitHub Actions remains the only Neon publisher; this doubles upstream API load on the same key. Prefer the default 7 (weekly) or a manual run."
+}
 
 $ErrorActionPreference = 'Stop'
 
@@ -124,7 +142,7 @@ $Xml = @"
       <StartBoundary>$StartBoundary</StartBoundary>
       <Enabled>true</Enabled>
       <ScheduleByDay>
-        <DaysInterval>1</DaysInterval>
+        <DaysInterval>$DaysInterval</DaysInterval>
       </ScheduleByDay>
     </CalendarTrigger>
   </Triggers>
@@ -176,7 +194,7 @@ Write-Host "  account     : $UserId"
 Write-Host "  command     : $Wsl"
 Write-Host "  arguments   : $Arguments"
 Write-Host "  logon delay : $LogonDelayMinutes min"
-Write-Host "  daily time  : $DailyTime (StartWhenAvailable)"
+Write-Host "  daily time  : $DailyTime every $DaysInterval day(s) (StartWhenAvailable)"
 Write-Host "  time limit  : $TimeLimit, 3 retries 15 min apart"
 
 if ($PrintOnly) {

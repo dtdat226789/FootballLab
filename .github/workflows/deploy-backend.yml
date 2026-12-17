@@ -119,14 +119,36 @@ jobs:
             echo "::error::Missing FOOTBALL_CHARTS_API_KEY secret"
             exit 1
           fi
-          code="$(curl -sS -o "$RUNNER_TEMP/leagues.json" -w '%{http_code}' \
-            -H "Authorization: Bearer ${key}" \
-            https://footballcharts-backend.onrender.com/api/v1/leagues/ || true)"
-          echo "Upstream /leagues/ responded HTTP $code"
-          if [ "$code" != "200" ]; then
-            echo "::error::Upstream API key rejected (HTTP $code). Re-set the FOOTBALL_CHARTS_API_KEY secret to the raw key."
-            exit 1
+          # Only a bad key is fatal here. Rate limits/outages are surfaced so
+          # the fixture fetch can still attempt its own retries instead of the
+          # job aborting on a transient upstream response.
+          code=""
+          for attempt in 1 2 3; do
+            code="$(curl -sS -o "$RUNNER_TEMP/leagues.json" -w '%{http_code}' \
+              -H "Authorization: Bearer ${key}" \
+              https://footballcharts-backend.onrender.com/api/v1/leagues/ || true)"
+            echo "Upstream /leagues/ responded HTTP $code (attempt $attempt/3)"
+            case "$code" in
+              200) exit 0 ;;
+              401|403)
+                echo "::error::Upstream API key rejected (HTTP $code). Re-set the FOOTBALL_CHARTS_API_KEY secret to the raw key (no quotes, no whitespace)."
+                exit 1
+                ;;
+              429)
+                echo "::warning::Upstream rate-limited the preflight (HTTP 429). Retrying..."
+                sleep $((attempt * 15))
+                ;;
+              *)
+                sleep $((attempt * 15))
+                ;;
+            esac
+          done
+          if [ "$code" = "429" ]; then
+            echo "::warning::Upstream preflight was rate-limited (HTTP 429); continuing so the fixture fetch can retry."
+          else
+            echo "::warning::Upstream preflight did not succeed (last HTTP $code); continuing so the fixture fetch can retry."
           fi
+          exit 0
 
       - name: Collect upcoming fixtures
         env:

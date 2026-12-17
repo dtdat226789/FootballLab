@@ -145,6 +145,21 @@ def test_missing_history_seasons_empty_base_returns_empty():
     assert cal.missing_history_seasons(None, "premier", []) == []
 
 
+def test_parse_exclusions_parses_league_season_tokens():
+    assert cal.parse_exclusions(["ireland2:2019", "bad-token", " spain1:2020 "]) == {
+        "ireland2": {"2019"},
+        "spain1": {"2020"},
+    }
+
+
+def test_missing_history_seasons_skips_excluded_season(monkeypatch):
+    server = {"2019", "2018"}
+    monkeypatch.setattr(cal, "get_raw", lambda client, url, params: b"x" if params["season"] in server else None)
+    monkeypatch.setattr(cal, "league_season_dirs", lambda league: ["2020"])
+    got = cal.missing_history_seasons(None, "ireland2", ["2020"], excluded={"2019"})
+    assert got == ["2018"]
+
+
 def test_main_backfill_collects_only_missing(monkeypatch, capsys):
     called = []
     monkeypatch.setattr(cal, "load_catalog", lambda path: CATALOG)

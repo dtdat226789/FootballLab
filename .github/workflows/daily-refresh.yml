@@ -32,6 +32,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   PYTHON_VERSION: "3.12"
@@ -64,6 +65,43 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Restore raw data from last successful run
+        id: restore_raw
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw
+          run_id="$(
+            gh api \
+              -H 'Accept: application/vnd.github+json' \
+              "/repos/${GITHUB_REPOSITORY}/actions/workflows/daily-refresh.yml/runs?status=success&per_page=1" \
+              --jq '.workflow_runs[0].id // empty' || true
+          )"
+          if [ -z "$run_id" ]; then
+            echo "No previous successful daily-refresh run; starting with committed raw data only."
+            exit 0
+          fi
+          echo "Restoring raw-data artifact from successful run $run_id"
+          rm -rf "$RUNNER_TEMP/raw-data"
+          if gh run download "$run_id" -n raw-data -D "$RUNNER_TEMP/raw-data"; then
+            # upload-artifact@v4 stores directory contents at the artifact root.
+            src="$RUNNER_TEMP/raw-data"
+            if [ -d "$RUNNER_TEMP/raw-data/data/raw" ]; then
+              src="$RUNNER_TEMP/raw-data/data/raw"
+            fi
+            if [ -d "$src" ] && [ "$(ls -A "$src" 2>/dev/null)" ]; then
+              cp -a "$src/." data/raw/
+              echo "restored=true" >> "${GITHUB_OUTPUT:-/dev/null}"
+              echo "Raw data restored from run $run_id."
+            else
+              echo "raw-data artifact was empty; starting with committed raw data only."
+            fi
+          else
+            echo "No raw-data artifact found on run $run_id; starting with committed raw data only."
+          fi
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -227,6 +265,18 @@ jobs:
           path: |
             logs/refresh_latest.log
             logs/refresh_summary.json
+            logs/collection_report.json
+            logs/.validation_status.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload raw data cache
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: raw-data
+          path: data/raw
           if-no-files-found: ignore
           retention-days: 7
 
@@ -257,6 +307,15 @@ jobs:
           echo "::endgroup::"
           echo "::error::Please download the 'refresh-log' artifact for the full log and failure details."
 
+      - name: Check raw data completeness
+        id: collection_check
+        if: ${{ !cancelled() && steps.verify.outputs.ready == 'true' }}
+        run: |
+          python backend/scripts/check_collection.py --strict \
+            --catalog data/raw/league_teams.json \
+            --raw-dir data/raw \
+            --output logs/collection_report.json
+
       - name: Verify rebuilt row counts before touching Neon
         id: prepublish_check
         if: ${{ !cancelled() && steps.verify.outputs.ready == 'true' }}
@@ -271,12 +330,15 @@ jobs:
 
       - name: Publish rebuilt database to Neon
         id: publish
-        if: ${{ !cancelled() && steps.verify.outputs.ready == 'true' && steps.prepublish_check.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.verify.outputs.ready == 'true' && steps.collection_check.outcome == 'success' && steps.prepublish_check.outcome == 'success' }}
         continue-on-error: true
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
         run: |
+          set -euo pipefail
           NEON_DATABASE_URL="$(printf '%s' "$NEON_DATABASE_URL" | tr -d '\r\n')"
+          PUBLISH_LOG="$RUNNER_TEMP/publish.log"
+          : > "$PUBLISH_LOG"
           # Dump the fast local build once, then replace Neon's public schema
           # with it. --network host reaches the local Postgres service.
           docker run --rm --network host \
@@ -284,8 +346,9 @@ jobs:
             -e PGCONN="$LOCAL_DATABASE_URL" \
             -v "$RUNNER_TEMP":/backup \
             "$PG_IMAGE" \
-            sh -c 'pg_dump --format=custom --schema=public --no-owner --no-privileges --file=/backup/local-after.dump "$PGCONN"'
-          ls -lh "$RUNNER_TEMP/local-after.dump"
+            sh -c 'pg_dump --format=custom --schema=public --no-owner --no-privileges --file=/backup/local-after.dump "$PGCONN"' \
+            2>&1 | tee -a "$PUBLISH_LOG"
+          ls -lh "$RUNNER_TEMP/local-after.dump" | tee -a "$PUBLISH_LOG"
 
           # 00_reset.sql clears the old tables; the schema entry is filtered out
           # of the TOC so it cannot collide with the existing public schema.
@@ -296,21 +359,62 @@ jobs:
             -v "$GITHUB_WORKSPACE/sql":/sql:ro \
             "$PG_IMAGE" \
             sh -c '
+              set -e
               psql "$PGCONN" -v ON_ERROR_STOP=1 -f /sql/00_reset.sql &&
               pg_restore -l /backup/local-after.dump \
                 | grep -v -E "^[0-9]+; [0-9]+ [0-9]+ SCHEMA - public " \
                 | grep -v -E " COMMENT - SCHEMA public " \
                 > /tmp/restore.list &&
-              pg_restore --dbname="$PGCONN" --no-owner --no-privileges --exit-on-error \
+              pg_restore --verbose --dbname="$PGCONN" --no-owner --no-privileges --exit-on-error \
                 --use-list=/tmp/restore.list /backup/local-after.dump
-            '
+            ' 2>&1 | tee -a "$PUBLISH_LOG"
+
           DATABASE_URL="$DIRECT_DATABASE_URL" \
             python backend/scripts/compare_row_counts.py \
-              --snapshot "$RUNNER_TEMP/neon-after-counts.json"
+              --snapshot "$RUNNER_TEMP/neon-after-counts.json" 2>&1 | tee -a "$PUBLISH_LOG"
           DATABASE_URL="$DIRECT_DATABASE_URL" \
             python backend/scripts/compare_row_counts.py \
               --before "$RUNNER_TEMP/neon-before-counts.json" \
-              --after "$RUNNER_TEMP/neon-after-counts.json"
+              --after "$RUNNER_TEMP/neon-after-counts.json" 2>&1 | tee -a "$PUBLISH_LOG"
+
+      - name: Publish diagnostics
+        if: ${{ !cancelled() && (steps.publish.outcome == 'failure' || steps.prepublish_check.outcome == 'failure') }}
+        run: |
+          echo "::group::Publish diagnostics"
+          for f in "$RUNNER_TEMP/publish.log" "$RUNNER_TEMP/neon-before-counts.json" "$RUNNER_TEMP/local-before-counts.json" "$RUNNER_TEMP/neon-after-counts.json"; do
+            if [ -f "$f" ]; then
+              echo "=== $(basename "$f") ==="
+              tail -120 "$f" || true
+            fi
+          done
+          if [ -f "$RUNNER_TEMP/publish.log" ]; then
+            echo "=== key errors ==="
+            grep -nE 'pg_restore: error|psql:.*ERROR|DATA LOSS|could not|permission denied|terminating connection|out of space|No space left|FATAL|SSL' "$RUNNER_TEMP/publish.log" | tail -40 || true
+          fi
+          if [ -f "$RUNNER_TEMP/local-before-counts.json" ] && [ -f "$RUNNER_TEMP/neon-before-counts.json" ]; then
+            echo "=== prepublish count diff (local - neon) ==="
+            python backend/scripts/compare_row_counts.py --before "$RUNNER_TEMP/neon-before-counts.json" --after "$RUNNER_TEMP/local-before-counts.json" || true
+          fi
+          echo "::endgroup::"
+          if [ -f "$RUNNER_TEMP/publish.log" ]; then
+            grep -nE 'pg_restore: error|psql:.*ERROR|DATA LOSS|could not|permission denied|terminating connection|out of space|No space left|FATAL' "$RUNNER_TEMP/publish.log" | tail -10 | while IFS= read -r line; do
+              echo "::error title=Publish failure::$line"
+            done
+          fi
+
+      - name: Upload publish diagnostics
+        if: ${{ !cancelled() && (steps.publish.outcome == 'failure' || steps.publish.outcome == 'success' || steps.prepublish_check.outcome == 'failure') }}
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: publish-diagnostics
+          path: |
+            ${{ runner.temp }}/publish.log
+            ${{ runner.temp }}/neon-before-counts.json
+            ${{ runner.temp }}/local-before-counts.json
+            ${{ runner.temp }}/neon-after-counts.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Restore Neon after a failed publish
         if: ${{ !cancelled() && steps.publish.outcome == 'failure' }}
@@ -338,7 +442,7 @@ jobs:
             '
 
       - name: Fail when the rebuild or Neon publish failed
-        if: ${{ !cancelled() && (steps.verify.outputs.ready != 'true' || steps.prepublish_check.outcome == 'failure' || steps.publish.outcome == 'failure') }}
+        if: ${{ !cancelled() && (steps.verify.outputs.ready != 'true' || steps.prepublish_check.outcome == 'failure' || steps.collection_check.outcome == 'failure' || steps.publish.outcome == 'failure') }}
         run: |
           echo "::error::Aborting: the database was not rebuilt and published to Neon successfully."
           exit 1
@@ -444,3 +548,45 @@ jobs:
         run: |
           echo "::error::Backend health check failed; deployment was not verified."
           exit 1
+
+      - name: Verify published data freshness
+        id: freshness
+        if: ${{ !cancelled() && steps.deploy.outcome == 'success' && steps.health.outcome == 'success' }}
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          import time
+          import urllib.request
+          from datetime import date
+
+          url = "https://football-data-analysis-latest.onrender.com/health"
+          body = None
+          for attempt in range(1, 6):
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as resp:
+                      body = json.loads(resp.read().decode("utf-8"))
+                  break
+              except Exception as exc:
+                  print(f"freshness probe attempt {attempt}/5 failed: {exc}")
+                  time.sleep(15)
+          if body is None:
+              print("::error title=Stale data::Could not read /health after deploy")
+              sys.exit(1)
+          latest = body.get("latest_match_date")
+          print(f"latest_match_date={latest!r}")
+          if not latest:
+              print("::error title=Stale data::/health returned no latest_match_date")
+              sys.exit(1)
+          try:
+              latest_date = date.fromisoformat(str(latest)[:10])
+          except ValueError:
+              print(f"::error title=Stale data::unparseable latest_match_date {latest!r}")
+              sys.exit(1)
+          age_days = (date.today() - latest_date).days
+          print(f"published data age: {age_days} day(s) (latest {latest_date}, today {date.today()})")
+          if age_days > 2:
+              print(f"::error title=Stale data::latest_match_date {latest_date} is {age_days} days old (>2)")
+              sys.exit(1)
+          print("published data is fresh")
+          PY

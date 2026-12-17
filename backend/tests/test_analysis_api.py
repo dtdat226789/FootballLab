@@ -50,6 +50,7 @@ def test_health(app_client):
     body = r.json()
     assert body["status"] == "ok"
     assert body["n_leagues"] == len(common.league_config())
+    assert "latest_match_date" in body
 
 
 def test_health_v1_alias(app_client):

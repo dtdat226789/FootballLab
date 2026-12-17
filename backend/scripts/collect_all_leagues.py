@@ -76,6 +76,21 @@ def prior_season(name: str) -> str | None:
     return f"{start - 1}-{end - 1}"
 
 
+def parse_exclusions(values: list[str]) -> dict[str, set[str]]:
+    """Parse repeatable `league:season` exclusion tokens."""
+    excluded: dict[str, set[str]] = {}
+    for raw in values:
+        token = raw.strip()
+        if not token or ":" not in token:
+            continue
+        league, season = token.split(":", 1)
+        league = league.strip()
+        season = season.strip()
+        if league and season:
+            excluded.setdefault(league, set()).add(season)
+    return excluded
+
+
 def missing_history_seasons(
     client: httpx.Client,
     league: str,
@@ -83,6 +98,7 @@ def missing_history_seasons(
     *,
     max_depth: int = MAX_HISTORY_DEPTH,
     delay: float = 0.0,
+    excluded: set[str] | None = None,
 ) -> list[str]:
     """Seasons the API serves that are not yet on disk, oldest-walked newest first.
 
@@ -96,7 +112,8 @@ def missing_history_seasons(
     """
     if not base_seasons:
         return []
-    existing = set(league_season_dirs(league))
+    excluded = excluded or set()
+    existing = set(league_season_dirs(league)) | excluded
     oldest = min(base_seasons, key=_season_sort_key)
     missing: list[str] = []
     season = prior_season(oldest)
@@ -189,6 +206,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="probe the API for missing older seasons and collect them")
     parser.add_argument("--backfill-depth", type=int, default=MAX_HISTORY_DEPTH,
                         help="max seasons to walk back when backfilling (default: %(default)s)")
+    parser.add_argument("--exclude-season", action="append", default=None,
+                        help="skip a known-bad league:season (repeatable, e.g. ireland2:2019)")
     return parser.parse_args(argv)
 
 
@@ -222,18 +241,24 @@ def main(argv: list[str] | None = None) -> int:
     results: list[dict] = []
     python = sys.executable
     today = date.today()
+    exclusions = parse_exclusions(args.exclude_season or [])
     client = build_client() if args.backfill_history else None
     for league in slugs:
         if league not in catalog:
             print(f"WARN  unknown league '{league}', skipping")
             results.append({"league": league, "seasons": [], "status": "skipped"})
             continue
+        excluded = exclusions.get(league, set())
         if args.backfill_history:
-            base = league_season_dirs(league) or list(catalog[league].get("seasons") or [])
+            base = [
+                s for s in (league_season_dirs(league) or list(catalog[league].get("seasons") or []))
+                if s not in excluded
+            ]
             extra = missing_history_seasons(
                 client, league, base,
                 max_depth=args.backfill_depth,
                 delay=args.delay or 0.0,
+                excluded=excluded,
             )
             if not extra:
                 print(f"WARN  '{league}': no missing history to backfill, skipping")
@@ -244,6 +269,8 @@ def main(argv: list[str] | None = None) -> int:
             seasons = resolve_seasons(
                 catalog, league, args.season, active_only=args.active_only, today=today
             )
+            if args.season:
+                seasons = [s for s in seasons if s not in excluded]
             if not seasons:
                 print(f"WARN  no season to collect for '{league}', skipping")
                 results.append({"league": league, "seasons": [], "status": "skipped"})

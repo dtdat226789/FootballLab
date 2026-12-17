@@ -105,6 +105,7 @@ data/validation/*.json
 data/validation/*.md
 data/validation/by-league/
 data/validation/skipped_matches/
+!data/validation/known_issues.json
 
 # =========================
 # Raw API dumps (data/raw)
