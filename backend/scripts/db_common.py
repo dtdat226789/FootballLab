@@ -82,6 +82,26 @@ def retry_wait_seconds(
     return max(0.0, min(wait, max_wait))
 
 
+def is_daily_limit_response(response) -> bool:
+    """True when upstream returned its daily-quota error (resets 00:00 UTC).
+
+    Body shape: {"error": {"code": "daily_limit", "message": ...}}. Retrying
+    cannot help until the next UTC day, so callers abort fast instead of
+    sleeping through capped Retry-After waits (daily-refresh runs #48/#49
+    burned their whole 330-minute step against this response).
+    """
+    if getattr(response, "status_code", None) != 429:
+        return False
+    try:
+        payload = response.json()
+    except Exception:
+        return False
+    if not isinstance(payload, dict):
+        return False
+    error = payload.get("error")
+    return isinstance(error, dict) and error.get("code") == "daily_limit"
+
+
 LEAGUE = "premier"
 COLLECTED_SEASONS = [
     "2020-2021",

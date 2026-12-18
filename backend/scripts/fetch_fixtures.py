@@ -36,7 +36,7 @@ from pathlib import Path
 
 import httpx
 
-from db_common import BASE_URL, api_headers, retry_wait_seconds
+from db_common import BASE_URL, api_headers, is_daily_limit_response, retry_wait_seconds
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
@@ -54,6 +54,13 @@ RETRYABLE_STATUS_CODES = (429, 500, 502, 503, 504)
 # (run #14, 2026-12-17). Cap fixture-fetch waits at 120s: give up on the
 # league and fail fast instead of hanging until the job timeout cancels us.
 MAX_RETRY_WAIT_SECONDS = 120.0
+# Per-process throttle circuit breaker (see collect_raw_data.py): daily_limit
+# responses open it immediately; otherwise it opens after this many
+# consecutive retryable responses with no success. Once open, get_json
+# returns None instantly so a throttled sweep fails in seconds, not hours.
+MAX_CONSECUTIVE_RETRYABLE = 9
+_CONSECUTIVE_RETRYABLE = 0
+_THROTTLE_CIRCUIT_OPEN = False
 
 OUTPUT_DIR = ROOT_DIR / "data" / "raw" / "fixtures"
 CATALOG_PATH = ROOT_DIR / "data" / "raw" / "leagues.json"
@@ -84,10 +91,18 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
     Transient failures (429 and 5xx) are retried with backoff, honouring the
     Retry-After header when the server provides it.
     """
+    global _CONSECUTIVE_RETRYABLE, _THROTTLE_CIRCUIT_OPEN
+    if _THROTTLE_CIRCUIT_OPEN:
+        return None
     for attempt in range(MAX_RETRIES):
         try:
             response = client.get(url)
         except httpx.HTTPError as exc:
+            _CONSECUTIVE_RETRYABLE += 1
+            if _CONSECUTIVE_RETRYABLE >= MAX_CONSECUTIVE_RETRYABLE:
+                _THROTTLE_CIRCUIT_OPEN = True
+                log.error("ERROR throttle circuit open after %d consecutive retryable failures; aborting fixture fetch", _CONSECUTIVE_RETRYABLE)
+                return None
             log.warning(
                 "NETWORK %s -> %s: %s",
                 url,
@@ -96,23 +111,35 @@ def get_json(client: httpx.Client, url: str) -> dict | None:
             )
         else:
             if response.status_code == 200:
+                _CONSECUTIVE_RETRYABLE = 0
                 return response.json()
             if response.status_code in RETRYABLE_STATUS_CODES:
-                retry_after = response.headers.get("retry-after")
-                wait = retry_wait_seconds(retry_after, attempt, max_wait=MAX_RETRY_WAIT_SECONDS)
-                log.warning(
-                    "HTTP %s %s; retrying in %.1fs (attempt %d/%d)",
-                    response.status_code,
-                    url,
-                    wait,
-                    attempt + 1,
-                    MAX_RETRIES,
-                )
-                time.sleep(wait)
+                _CONSECUTIVE_RETRYABLE += 1
+                if is_daily_limit_response(response):
+                    _THROTTLE_CIRCUIT_OPEN = True
+                    log.error("HTTP %s %s daily limit reached (resets 00:00 UTC); aborting fixture fetch instead of retrying", response.status_code, url)
+                    return None
+                if _CONSECUTIVE_RETRYABLE >= MAX_CONSECUTIVE_RETRYABLE:
+                    _THROTTLE_CIRCUIT_OPEN = True
+                    log.error("ERROR throttle circuit open after %d consecutive retryable responses; aborting fixture fetch", _CONSECUTIVE_RETRYABLE)
+                    return None
+                if attempt < MAX_RETRIES - 1:
+                    retry_after = response.headers.get("retry-after")
+                    wait = retry_wait_seconds(retry_after, attempt, max_wait=MAX_RETRY_WAIT_SECONDS)
+                    log.warning(
+                        "HTTP %s %s; retrying in %.1fs (attempt %d/%d)",
+                        response.status_code,
+                        url,
+                        wait,
+                        attempt + 1,
+                        MAX_RETRIES,
+                    )
+                    time.sleep(wait)
                 continue
             log.error("HTTP %s %s (endpoint unavailable; skipping)", response.status_code, url)
             return None
-        time.sleep(retry_wait_seconds(None, attempt, max_wait=MAX_RETRY_WAIT_SECONDS))
+        if attempt < MAX_RETRIES - 1:
+            time.sleep(retry_wait_seconds(None, attempt, max_wait=MAX_RETRY_WAIT_SECONDS))
 
     log.error("GAVE UP %s after %d attempts", url, MAX_RETRIES)
     return None

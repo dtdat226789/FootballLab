@@ -135,5 +135,8 @@ def test_get_raw_caps_retry_after_waits_at_collector_cap(monkeypatch):
         def get(self, url, params=None):
             return FakeResponse()
 
+    monkeypatch.setattr(crd, "_CONSECUTIVE_RETRYABLE", 0)
+    monkeypatch.setattr(crd, "_THROTTLE_CIRCUIT_OPEN", False)
     assert crd.get_raw(FakeClient(), "/leagues/premier/results/", {"season": "2026-2027"}, max_retries=2) is None
-    assert waits == [120.0, 120.0]
+    # No sleep after the final attempt (that wasted 120s per failed endpoint).
+    assert waits == [120.0]
