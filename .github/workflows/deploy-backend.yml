@@ -32,7 +32,7 @@ jobs:
   deploy:
     name: Build image with ML artifacts and redeploy
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     services:
       postgres:
         image: postgres:16
@@ -151,12 +151,14 @@ jobs:
           exit 0
 
       - name: Collect upcoming fixtures
-        # Bounded so a throttled upstream fails this step in ~25 min instead
-        # of consuming the whole 60-min job and getting cancelled (run #14).
-        # Healthy upstream completes the whole job in ~12 min (run #12).
+        # Bounded so a hung upstream fails this step instead of consuming
+        # the whole job (run #14). At the gentler 2s detail-fetch pace a
+        # healthy run needs ~35 min here (run #17 was killed at 25 min while
+        # fetching normally); a daily_limit response still aborts within
+        # seconds via the fetchers' throttle circuit breaker.
         # Do not dispatch daily-refresh while this runs: both share the same
         # upstream API key and overlapping sweeps provoke HTTP 429 storms.
-        timeout-minutes: 25
+        timeout-minutes: 45
         env:
           FOOTBALL_CHARTS_API_KEY: ${{ secrets.FOOTBALL_CHARTS_API_KEY }}
         run: |
