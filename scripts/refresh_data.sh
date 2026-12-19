@@ -292,15 +292,42 @@ run_stage() {
 }
 
 # ------------------------------------------------------------------- stage 1
+# Backfill depth is quota-adaptive: a first-ever sweep (no restored raw-data
+# cache, e.g. fresh CI) would spend ~3,300 of the upstream's 5,000/day limit
+# on stage-2 history probes+downloads alone, leaving nothing for stages
+# 1/3/4 (runs #50/#51 died exactly there). With a restored cache the probes
+# are nearly free, so the full depth 8 is affordable. Count catalog leagues
+# that already have a season directory on disk *before* stage 1 runs.
+RESTORED_LEAGUES="$("$PYTHON" -c "import json,os,re,sys
+try:
+    c=json.load(open(sys.argv[1]))
+    n=0
+    for slug,meta in c.items():
+        if int(meta.get('teams',0))<=0: continue
+        base=os.path.join('data/raw',slug)
+        try:
+            if any(re.fullmatch(r'(19|20)[0-9]{2}(-[0-9]{4})?',x) for x in os.listdir(base)):
+                n+=1
+        except Exception:
+            pass
+    print(n)
+except Exception:
+    print(0)" "$CATALOG" 2>/dev/null || echo 0)"
+BACKFILL_DEPTH=8
+if [ "${RESTORED_LEAGUES:-0}" -lt 20 ] 2>/dev/null; then
+    BACKFILL_DEPTH=3
+fi
+say "raw-data cache: ${RESTORED_LEAGUES:-0} league(s) already on disk; backfill depth ${BACKFILL_DEPTH}"
+
 run_stage "collect raw (active seasons)" \
     "$PYTHON" backend/scripts/collect_all_leagues.py --active-only --overwrite --delay 3
 
 # ------------------------------------------------------------------- stage 2
 # Known-upstream-bad seasons excluded from backfill (one per reason).
 # ireland2:2019 — match 275917 has impossible HT/FT (0:2 -> 2:1) in the upstream API.
-run_stage "backfill missing history (up to 8 seasons)" \
+run_stage "backfill missing history (up to ${BACKFILL_DEPTH} seasons)" \
     "$PYTHON" backend/scripts/collect_all_leagues.py \
-        --backfill-history --backfill-depth 8 --overwrite --delay 3 \
+        --backfill-history --backfill-depth "$BACKFILL_DEPTH" --overwrite --delay 3 \
         --exclude-season ireland2:2019
 
 # ------------------------------------------------------------------- stage 3

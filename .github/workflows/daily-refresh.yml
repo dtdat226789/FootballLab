@@ -282,9 +282,12 @@ jobs:
 
       - name: Show refresh diagnostics on failure
         if: ${{ !cancelled() && (steps.refresh.outcome == 'failure' || steps.verify.outputs.ready != 'true') }}
+        # Diagnostics must never be the loudest failure: this step has exited
+        # 127 in every recent run, hiding the stage details it exists to show.
+        continue-on-error: true
         run: |
           echo "::group::Refresh Diagnostics"
-          python - <<'PY'
+          python3 - <<'PY'
           import json
           from pathlib import Path
           p = Path("logs/refresh_summary.json")

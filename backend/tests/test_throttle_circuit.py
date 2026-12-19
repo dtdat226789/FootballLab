@@ -94,3 +94,9 @@ def test_fixtures_circuit_opens_after_consecutive_generic_429s(monkeypatch, slee
     assert sleeps == [5.0] * 6
     assert fixtures.get_json(client, "/leagues/d/fixtures/") is None
     assert client.calls == 9
+
+
+def test_fixture_details_delay_is_gentle():
+    # 0.5s spacing (120 req/min) provoked throttling whose retries multiplied
+    # daily-quota burn; the default must stay at the fixtures pace.
+    assert fixture_details.REQUEST_DELAY_SECONDS >= 2.0

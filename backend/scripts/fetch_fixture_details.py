@@ -18,7 +18,7 @@ Layout:
 Usage:
     python backend/scripts/fetch_fixture_details.py
     python backend/scripts/fetch_fixture_details.py --league premier eng1
-    python backend/scripts/fetch_fixture_details.py --overwrite --delay 0.5
+    python backend/scripts/fetch_fixture_details.py --overwrite --delay 2
     python backend/scripts/fetch_fixture_details.py --limit 2   # sample a league
 """
 from __future__ import annotations
@@ -38,7 +38,10 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 
 log = logging.getLogger("fetch_fixture_details")
 
-REQUEST_DELAY_SECONDS = 0.5
+# 0.5s spacing = up to 120 req/min, which provokes upstream throttling whose
+# retries then multiply daily-quota burn (runs #50/#51). Match the 2s pace
+# used by fetch_fixtures.py.
+REQUEST_DELAY_SECONDS = 2.0
 MAX_RETRIES = 3
 RETRYABLE_STATUS_CODES = (429, 500, 502, 503, 504)
 # See fetch_fixtures.py: cap Retry-After waits so a throttled upstream cannot
